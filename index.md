@@ -5,7 +5,7 @@ description: How Planetenweg uses location, camera access and journey records, a
 
 # Planetenweg Privacy Policy
 
-**Effective 29 December 2026** · Android · `app.planetenweg`
+**29 December 2026** · Applies to Planetenweg for Android 0.4.0 · `app.planetenweg`
 
 Sergio Workshop develops Planetenweg and is responsible for how the app handles your information.
 
@@ -15,13 +15,13 @@ Planetenweg lets you explore the Solar System without creating an account. You c
 
 ## Real journeys and location
 
-When you start a real journey, Planetenweg requests location access. It uses the fused location provider in Google Play services to read coordinates, accuracy, time and speed. These readings let the app estimate distance, move your spacecraft and detect when you leave a stop. Approximate location may be too imprecise for the app to count your movement. The app does not read a step counter.
+Before your first real journey, Planetenweg explains how location is used. If you choose **Continue**, the app requests precise location access if needed. It uses the fused location provider in Google Play services to read coordinates, accuracy, time and speed. These readings let the app estimate distance, move your spacecraft and detect when you leave a stop. Approximate location may be too imprecise for the app to count your movement. The app does not read a step counter.
 
 **Location checks can continue when the app is minimised, the screen is locked or you swipe the app away.** A foreground service runs during tracking. Android may show an ongoing notification depending on your settings.
 
-**Pausing a journey stops progress but does not stop location checks.** The app continues checking for movement even with pause alerts and automatic resumption turned off. At the final stop, checks may continue until you leave the stop area.
+**Pausing a journey stops distance counting.** If movement alerts or automatic resume are enabled, less frequent location checks continue during pauses. Turn both options off to stop location checks while paused. The journey service can remain available for manual resume.
 
-To end tracking, use the stop control in the active journey. You can also open Android settings for Planetenweg to revoke location permission or force stop the app. Deleting history is a separate action.
+Tracking stops when you end or cancel a journey, delete all walk data or reach the end of the route at Neptune. You can also revoke location access or force stop Planetenweg in Android settings.
 
 Planetenweg uses location samples in memory. It does not save raw coordinates or a GPS route in your journey history or send a GPS track to Sergio Workshop. Depending on your device settings, [Google Location Accuracy](https://support.google.com/android/answer/15157297?hl=en) may separately send information about location, nearby networks and sensors to Google.
 
@@ -29,11 +29,11 @@ Planetenweg uses location samples in memory. It does not save raw coordinates or
 
 Planetenweg stores records in private app storage on your device. These include session identifiers, virtual destinations, travel mode, journey scale, pace, distance, times, progress, discoveries and logbook entries. Your results may show average speed. This lets you resume a journey and review past walks, bicycle rides, vehicle journeys and simulations.
 
-The app remembers your language, units, display and sound preferences, pause options and onboarding progress. Music and narration are included in the app. The guide can play in the background. It does not record your microphone. Depending on your settings, journey and playback details may appear on the lock screen. Android diagnostic logs may contain technical errors and playback information.
+The app remembers your language, units, display and sound preferences, pause options and onboarding progress. Music and narration are included in the app. You can start narration in the atlas or on a guided journey. Playback can continue in the background or with the screen locked. Pause it in the player or from its notification. It does not record your microphone. Depending on your settings, journey and playback details may appear on the lock screen. Android diagnostic logs may contain technical errors and playback information.
 
 ## Camera and Google services
 
-Opening the AR view starts a device compatibility check before the camera permission prompt. With camera permission, the app uses the camera and device motion to place virtual objects in your surroundings. Planetenweg does not save photos or videos from the camera. It does not use ARCore Cloud Anchors or the Geospatial API. You can skip the AR view or revoke camera permission in Android settings.
+Before the first AR compatibility check, camera request or AR session, Planetenweg shows a notice. Choose **Not now** to skip AR and keep using the atlas and simulation. If you choose **Continue**, the compatibility check may contact Google before the camera permission prompt. With camera permission, the app uses the camera and device motion to place virtual objects in your surroundings. Planetenweg does not save photos or videos from the camera. It does not use ARCore Cloud Anchors or the Geospatial API. You can skip the AR view or revoke camera permission in Android settings.
 
 Planetenweg uses [Google Play Services for AR](https://play.google.com/store/apps/details?id=com.google.ar.core) (ARCore), provided by Google under the [Google Privacy Policy](https://policies.google.com/privacy). [Google documents automatic collection by ARCore](https://developers.google.com/ar/develop/play-safety-label) of the following information.
 
@@ -41,17 +41,19 @@ Planetenweg uses [Google Play Services for AR](https://play.google.com/store/app
 - Information about which ARCore functions the app calls.
 - Performance and diagnostic data about the app, ARCore and your device, such as loading times and frame rates.
 
+Automatic ARCore collection cannot be turned off separately while using AR. In **Settings → About**, you can review the location and AR notices and reset the AR choice for your next visit. Planetenweg stores accepted notice versions locally. Resetting the choice does not revoke camera permission or delete data already collected.
+
 Google uses this information to measure usage, diagnose problems and improve AR. Google services can communicate over the network. Camera permission controls access to the camera. It does not control all Google service communications. Planetenweg does not include advertising or a separate analytics or crash reporting service operated by Sergio Workshop.
 
 ## Sharing, backups and security
 
 When you choose to share a result, Planetenweg prepares text and an image showing virtual destinations and statistics such as distance, duration and average speed. The card does not include GPS coordinates. The app you select receives temporary access to the image and can keep a copy under its own policies.
 
-Android limits other apps' access to Planetenweg's private storage. Your device may back up history and preferences to the cloud or transfer them to another device. This depends on your backup settings and provider. Records may return after you reinstall the app or restore a backup. Standard Android Auto Backup excludes cached images.
+Android limits other apps' access to Planetenweg's private storage. In version 0.4.0, the standard Android backup and device transfer rules allow only ordinary preferences. They exclude journey history, active sessions, the last arrival, notice choices and temporary sharing cards. Restoring preferences does not start tracking. Older backups may contain previous records. Backup availability depends on your settings and provider. Google reports that ARCore encrypts collected data in transit using HTTPS on devices originally supplied with Google Play Store.
 
 ## How to delete your data
 
-- **Journey history.** Ending a journey leaves its record in place. In Planetenweg, choose **Settings → Delete All Walk Data** to clear journeys, discoveries and logbook entries. This keeps general preferences and does not clear a cached sharing image.
+- **Journey history.** Ending a journey leaves its record in place. In Planetenweg, choose **Settings → Delete All Walk Data** to clear journeys, discoveries and logbook entries. This also stops an active journey and removes the cached result image. General preferences are retained.
 - **Shared image.** A result image may remain in the cache until replaced or cleared. Use **Clear cache** in Android's app settings to remove it. This does not erase journey history.
 - **All local data.** Use **Clear storage** in Android's app settings to remove history, preferences and cached files. Uninstalling normally removes these local files too.
 - **Other copies.** These steps do not remove copies kept by recipients, backup providers or Google services. Manage backups with your provider. See [Google's retention information](https://policies.google.com/technologies/retention) and [Google Account controls](https://myaccount.google.com/).
